@@ -1,11 +1,13 @@
-const navButton = document.querySelector('.nav-toggle');
+const navButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-nav');
 
-navButton.addEventListener('click', () => {
-  nav.classList.toggle('is-open');
-});
+if (navButton && nav) {
+  navButton.addEventListener('click', () => {
+    nav.classList.toggle('is-open');
+  });
+}
 
-const chips = document.querySelectorAll('.filter-chip');
+const chips = document.querySelectorAll('.filtro-chip');
 const cards = document.querySelectorAll('.drink-card');
 
 chips.forEach((chip) => {
@@ -22,26 +24,28 @@ chips.forEach((chip) => {
   });
 });
 
-const form = document.querySelector('#reservaForm');
+const form = document.querySelector('#reserva-form');
 const message = document.querySelector('#mensaje-formulario');
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
+if (form && message) {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
 
-  const nombre = document.querySelector('#nombre').value.trim();
-  const correo = document.querySelector('#correo').value.trim();
-  const personas = Number(document.querySelector('#personas').value);
-  const fecha = document.querySelector('#fecha').value;
+    const nombre = document.querySelector('#nombre').value.trim();
+    const correo = document.querySelector('#correo').value.trim();
+    const personas = Number(document.querySelector('#personas').value);
+    const fecha = document.querySelector('#fecha').value;
 
-  message.className = 'form-message';
+    message.className = 'form-message';
 
-  if (!nombre || !correo || !fecha || personas < 1) {
-    message.textContent = 'Revisa los datos: todos los campos son obligatorios.';
-    message.classList.add('error');
-    return;
-  }
+    if (!nombre || !correo || !fecha || personas < 1) {
+      message.textContent = 'Revisa los datos: todos los campos son obligatorios.';
+      message.classList.add('error');
+      return;
+    }
 
-  message.textContent = `Reserva confirmada para ${nombre}. Te enviaremos la confirmación a ${correo}.`;
-  message.classList.add('success');
-  form.reset();
-});
+    message.textContent = `Reserva confirmada para ${nombre}. Te enviaremos la confirmación a ${correo}.`;
+    message.classList.add('success');
+    form.reset();
+  });
+}
